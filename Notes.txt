@@ -97,4 +97,38 @@ Get free app password from Gmail, add to config.py, enable `SEND_EMAIL_DIGEST = 
 
 All files are in Scripts - ready to use! 🎉
 
-Made changes.
+Made changes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+python3 job_search_cli.py --role "Python Developer" --show-config
+
+python3 job_search_cli.py --role "Data Scientist" --location "New York" \
+  --min-salary 120000 --currency USD --keywords "Python,TensorFlow"
+
+
+  python3 job_search_cli.py --role "DevOps Engineer" "Cloud Architect" \
+  --location Remote --min-salary 100000 --remote
+
+
+python3 job_search_cli.py --role "Software Developer" --location Bangalore --currency INR --min-salary 2000000
+python3 job_search_cli.py --role "Software Developer" --location Mumbai --currency INR --min-salary 2000000
+python3 job_search_cli.py --role "Software Developer" --location Pune --currency INR --min-salary 2000000
+
+python3 job_search_cli.py --role "Software Developer" --location Bangalore Mumbai Pune --currency INR --min-salary 2000000
+
+python3 job_search_cli.py --role "Software Developer" --location Bangalore Mumbai Pune --currency INR --min-salary 2000000 --keywords "Python" "Java" "React"
+
+python3 job_search_cli.py --role "Software Developer" --location Bangalore --currency INR --min-salary 2000000 --verbose

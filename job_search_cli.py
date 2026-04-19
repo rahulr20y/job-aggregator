@@ -45,8 +45,9 @@ Examples:
     parser.add_argument(
         '--location', '-l',
         type=str,
-        default=config.LOCATION,
-        help=f'Location (default: {config.LOCATION}). Examples: "Remote", "New York", "San Francisco", "Anywhere"'
+        nargs='*',
+        default=[config.LOCATION],
+        help=f'Location(s) to search (default: {config.LOCATION}). Can search multiple cities: "Bangalore Mumbai Pune"'
     )
     
     parser.add_argument(
@@ -179,8 +180,9 @@ def display_config(args):
     print("="*80)
     
     roles = args.role if args.role else config.JOB_ROLES
+    locations = args.location if args.location else [config.LOCATION]
     print(f"🔍 Roles: {', '.join(roles)}")
-    print(f"📍 Location: {args.location}")
+    print(f"📍 Locations: {', '.join(locations)}")
     print(f"🔑 Keywords: {', '.join(args.keywords) if args.keywords else 'Any (use config defaults)'}")
     print(f"💰 Salary: {args.min_salary or config.MIN_SALARY:,.0f} - {args.max_salary or 'Unlimited'} {args.currency}")
     print(f"🏠 Remote Only: {args.remote}")
@@ -213,10 +215,13 @@ def main():
     # Create temporary config overrides
     print(f"\n🚀 Starting job search...\n")
     
+    # Handle locations - can be single or multiple
+    locations = args.location if args.location else [config.LOCATION]
+    
     # Override config with CLI arguments
     search_config = {
         'roles': args.role,
-        'location': args.location,
+        'locations': locations,
         'keywords': args.keywords or config.KEYWORDS,
         'min_salary': args.min_salary or config.MIN_SALARY,
         'max_salary': args.max_salary or config.MAX_SALARY,
@@ -237,42 +242,51 @@ def main():
     # Fetch jobs with custom criteria
     try:
         all_jobs = []
+        original_location = config.LOCATION
         
-        for role in search_config['roles']:
-            print(f"🔍 Searching for: {role} in {search_config['location']}")
+        # Search for each role in each location
+        for location in search_config['locations']:
+            # Temporarily override LOCATION in config
+            config.LOCATION = location
             
-            # Fetch from enabled sources
-            if 'jsearch' in search_config['sources']:
-                try:
-                    jsearch_jobs = aggregator.fetch_from_jsearch(role)
-                    all_jobs.extend(jsearch_jobs)
-                    print(f"   ✓ JSearch: {len(jsearch_jobs)} jobs")
-                except Exception as e:
-                    print(f"   ✗ JSearch error: {e}")
-            
-            if 'github' in search_config['sources']:
-                try:
-                    github_jobs = aggregator.fetch_from_github_jobs(role)
-                    all_jobs.extend(github_jobs)
-                    print(f"   ✓ GitHub: {len(github_jobs)} jobs")
-                except Exception as e:
-                    print(f"   ✗ GitHub error: {e}")
-            
-            if 'indeed' in search_config['sources']:
-                try:
-                    indeed_jobs = aggregator.fetch_from_indeed(role)
-                    all_jobs.extend(indeed_jobs)
-                    print(f"   ✓ Indeed: {len(indeed_jobs)} jobs")
-                except Exception as e:
-                    print(f"   ✗ Indeed error: {e}")
-            
-            if 'linkedin' in search_config['sources']:
-                try:
-                    linkedin_jobs = aggregator.fetch_from_linkedin_search()
-                    all_jobs.extend(linkedin_jobs)
-                    print(f"   ✓ LinkedIn: {len(linkedin_jobs)} jobs")
-                except Exception as e:
-                    print(f"   ✗ LinkedIn error: {e}")
+            for role in search_config['roles']:
+                print(f"🔍 Searching for: {role} in {location}")
+                
+                # Fetch from enabled sources
+                if 'jsearch' in search_config['sources']:
+                    try:
+                        jsearch_jobs = aggregator.fetch_from_jsearch(role)
+                        all_jobs.extend(jsearch_jobs)
+                        print(f"   ✓ JSearch: {len(jsearch_jobs)} jobs")
+                    except Exception as e:
+                        print(f"   ✗ JSearch error: {e}")
+                
+                if 'github' in search_config['sources']:
+                    try:
+                        github_jobs = aggregator.fetch_from_github_jobs(role)
+                        all_jobs.extend(github_jobs)
+                        print(f"   ✓ GitHub: {len(github_jobs)} jobs")
+                    except Exception as e:
+                        print(f"   ✗ GitHub error: {e}")
+                
+                if 'indeed' in search_config['sources']:
+                    try:
+                        indeed_jobs = aggregator.fetch_from_indeed(role)
+                        all_jobs.extend(indeed_jobs)
+                        print(f"   ✓ Indeed: {len(indeed_jobs)} jobs")
+                    except Exception as e:
+                        print(f"   ✗ Indeed error: {e}")
+                
+                if 'linkedin' in search_config['sources']:
+                    try:
+                        linkedin_jobs = aggregator.fetch_from_linkedin_search()
+                        all_jobs.extend(linkedin_jobs)
+                        print(f"   ✓ LinkedIn: {len(linkedin_jobs)} jobs")
+                    except Exception as e:
+                        print(f"   ✗ LinkedIn error: {e}")
+        
+        # Restore original location
+        config.LOCATION = original_location
         
         # Remove duplicates
         unique_jobs = []
