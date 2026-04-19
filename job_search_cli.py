@@ -243,24 +243,36 @@ def main():
             
             # Fetch from enabled sources
             if 'jsearch' in search_config['sources']:
-                jsearch_jobs = aggregator.fetch_from_jsearch(role, search_config)
-                all_jobs.extend(jsearch_jobs)
-                print(f"   ✓ JSearch: {len(jsearch_jobs)} jobs")
+                try:
+                    jsearch_jobs = aggregator.fetch_from_jsearch(role)
+                    all_jobs.extend(jsearch_jobs)
+                    print(f"   ✓ JSearch: {len(jsearch_jobs)} jobs")
+                except Exception as e:
+                    print(f"   ✗ JSearch error: {e}")
             
             if 'github' in search_config['sources']:
-                github_jobs = aggregator.fetch_from_github_jobs(role, search_config)
-                all_jobs.extend(github_jobs)
-                print(f"   ✓ GitHub: {len(github_jobs)} jobs")
+                try:
+                    github_jobs = aggregator.fetch_from_github_jobs(role)
+                    all_jobs.extend(github_jobs)
+                    print(f"   ✓ GitHub: {len(github_jobs)} jobs")
+                except Exception as e:
+                    print(f"   ✗ GitHub error: {e}")
             
             if 'indeed' in search_config['sources']:
-                indeed_jobs = aggregator.fetch_from_indeed(role, search_config)
-                all_jobs.extend(indeed_jobs)
-                print(f"   ✓ Indeed: {len(indeed_jobs)} jobs")
+                try:
+                    indeed_jobs = aggregator.fetch_from_indeed(role)
+                    all_jobs.extend(indeed_jobs)
+                    print(f"   ✓ Indeed: {len(indeed_jobs)} jobs")
+                except Exception as e:
+                    print(f"   ✗ Indeed error: {e}")
             
             if 'linkedin' in search_config['sources']:
-                linkedin_jobs = aggregator.fetch_from_linkedin_search()
-                all_jobs.extend(linkedin_jobs)
-                print(f"   ✓ LinkedIn: {len(linkedin_jobs)} jobs")
+                try:
+                    linkedin_jobs = aggregator.fetch_from_linkedin_search()
+                    all_jobs.extend(linkedin_jobs)
+                    print(f"   ✓ LinkedIn: {len(linkedin_jobs)} jobs")
+                except Exception as e:
+                    print(f"   ✗ LinkedIn error: {e}")
         
         # Remove duplicates
         unique_jobs = []
@@ -294,7 +306,8 @@ def main():
             print(f"✅ Saved to Database: {config.DATABASE_FILE}")
         
         # Display results
-        aggregator.display_results(limit=args.limit)
+        print(f"\n📊 Found {len(aggregator.all_jobs)} total jobs")
+        aggregator.display_results()
         
         print(f"\n📊 Found {len(aggregator.all_jobs)} total jobs")
         print(f"⏱️  Search completed at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
