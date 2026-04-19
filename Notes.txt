@@ -1,0 +1,100 @@
+
+
+### Core Scripts:
+- **job_aggregator.py** - Fetches jobs from multiple sources (JSearch, GitHub Jobs, Indeed)
+- **config.py** - Fully customizable with variables for job role, salary, remote preference, keywords
+- **job_manager.py** - Track, search, and manage your job database
+- **scheduler.py** - Runs searches automatically on schedule
+- **setup.py** - Interactive setup wizard
+- **examples.py** - Help guide with examples
+- **check_system.py** - System validation
+
+### Documentation:
+- **README.md** - Complete guide with all features
+- **QUICK_START.txt** - Quick reference
+- **CHECKLIST.md** - Setup checklist
+- **requirements.txt** - Python dependencies
+- **.env.example** - Environment template
+
+## 🚀 Quick Start (Choose One):
+
+### Option A - Fastest (30 seconds):
+```bash
+cd /home/rahul/Desktop/repo/Scripts
+pip install -r requirements.txt
+python setup.py
+```
+
+### Option B - Manual:
+```bash
+pip install -r requirements.txt
+# Edit config.py with your job preferences
+python job_aggregator.py
+```
+
+### Option C - Check First:
+```bash
+python check_system.py  # Verify everything works
+```
+
+## 🎯 Key Features
+
+✅ **Multi-Source Job Aggregation** - Searches across JSearch, GitHub Jobs, Indeed  
+✅ **Smart Filtering** - Salary, location, remote preference, keywords, experience level  
+✅ **Email Notifications** - Daily digests of new opportunities  
+✅ **SQLite Database** - Track all jobs, mark applications, search locally  
+✅ **Scheduling** - Automated daily job searches  
+✅ **Multiple Formats** - CSV, JSON, or database output  
+✅ **Easy Configuration** - All preferences as simple variables  
+✅ **Zero Coding Required** - Just edit config.py  
+
+## 💼 Generic Configuration (Use These Variables):
+
+```python
+# config.py
+JOB_ROLE = "Your Job Title"                    # What role to search for
+LOCATION = "Remote"                             # Where you want to work
+KEYWORDS = ["skill1", "skill2", "skill3"]      # Must have skills
+MIN_SALARY = 80000                              # Minimum pay
+MAX_SALARY = 0                                  # Max (0 = no limit)
+REMOTE_PREFERENCE = True                        # Remote jobs only?
+FULL_TIME_ONLY = True                           # Full-time only?
+```
+
+## 📝 Common Commands:
+
+```bash
+# Fetch jobs
+python job_aggregator.py
+
+# View unapplied jobs
+python job_manager.py view-unapplied --limit 20 --remote-only
+
+# Search locally
+python job_manager.py search "Python"
+
+# Mark job as applied
+python job_manager.py mark-applied 5
+
+# View statistics
+python job_manager.py stats
+
+# Schedule daily searches
+python scheduler.py
+```
+
+## 🔑 Next Steps:
+
+1. **Install dependencies**: `pip install -r requirements.txt`
+2. **Get free JSearch API key**: https://rapidapi.com/letscrape-6beMOnggqgzNg/api/jsearch (1000 calls/month free)
+3. **Configure preferences**: Edit config.py
+4. **Run first search**: `python job_aggregator.py`
+5. **View results**: `python job_manager.py view-unapplied`
+
+## 📧 Optional Email Setup:
+
+Get free app password from Gmail, add to config.py, enable `SEND_EMAIL_DIGEST = True`, and get daily email digests!
+
+All files are in Scripts - ready to use! 🎉
+
+Made changes.
